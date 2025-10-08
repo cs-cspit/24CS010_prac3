@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .gender-options {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.gender-options input {
+  width: auto;
+  margin-right: 5px;
+}
+
+.gender-options label {
+  margin-right: 10px;
+}
+
+
+    .login-form {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 300px;
+      transition: 0.5s;
+    }
+    .login-form:hover{
+     transform: scale(1.02);
+      box-shadow:0 0 50px rgba(154, 216, 60, 0.3);
+    }
+
+    .login-form h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .login-form label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .login-form input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .login-form button {
+      width: 100%;
+      padding: 10px;
+      background: #4CAF50;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .login-form button:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <form class="login-form">
+    <h2>Login Form</h2>
+
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" minlength="4" maxlength="16" pattern="[A-Za-z0-9]+" title="Username must be 4-16 alphanumeric characters" required>
+     <label for="dob">Date of Birth:</label>
+    <input type="date" id="dob" name="dob" required max="">
+    <label for="phoneNo">Mobile No:</label>
+    <input type="tel" id="phoneNo" name="phoneNo" minlength="10" maxlength="10" pattern="[0-9]{10}" required title="Enter a valid 10-digit mobile number">
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" required minlength="6" pattern="(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,}" title="Password must be at least 6 characters, include at least one letter and one number">
+
+    <label for="confirmpass">Confirm Password:</label>
+    <input type="password" id="confirmpass" name="confirmpass" required>
+
+   
+
+<label>Gender</label>
+<div class="gender-options">
+  <input type="radio" id="male" name="gender" value="male" required>
+  <label for="male">Male</label>
+
+  <input type="radio" id="female" name="gender" value="female">
+  <label for="female">Female</label>
+
+  <input type="radio" id="other" name="gender" value="other">
+  <label for="other">Other</label>
+</div>
+  <button type="submit">Login</button>
+  </form>
+  <script>
+    // Set max date for DOB to today
+    var dobInput = document.getElementById('dob');
+    var today = new Date();
+    var yyyy = today.getFullYear();
+    var mm = String(today.getMonth() + 1).padStart(2, '0');
+    var dd = String(today.getDate()).padStart(2, '0');
+    var maxDate = yyyy + '-' + mm + '-' + dd;
+    dobInput.max = maxDate;
+
+    // Confirm password and DOB validation
+    var form = document.getElementsByClassName('login-form')[0];
+    form.onsubmit = function(e) {
+      var password = document.getElementById('password').value;
+      var confirmpass = document.getElementById('confirmpass').value;
+      var dob = document.getElementById('dob').value;
+
+      if (password !== confirmpass) {
+        alert('Passwords do not match!');
+        e.preventDefault();
+        return false;
+      }
+      if (dob > maxDate) {
+        alert('Date of Birth cannot be in the future!');
+        e.preventDefault();
+        return false;
+      }
+      return true;
+    };
+  </script>
+</body>
+</html>
